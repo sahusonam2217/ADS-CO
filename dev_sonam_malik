@@ -1,0 +1,93 @@
+# Implementation Plan: Developer 2 (Sonam2)
+
+This document contains the specific implementation plan for **Developer 2 (Sonam2)**, alongside the universal project standards that all developers must follow to ensure consistency upon merging.
+
+## 1. Your Responsibilities
+You are responsible for developing the following pages and all their child pages:
+* **About Page**
+* **Team Page**
+* **Knowledge Bank**:
+  * Acts
+
+---
+
+## 2. Estimated Development Order
+1. **Shared Layout Setup**: Implement/verify the general layout structure.
+2. **Shared Components Utilization**: Verify the design system tokens are correctly applied to generic text blocks, `ArticleCard`, and `TeamMemberCard`.
+3. **About Page**: Develop the About section focusing on typography, whitespace, and a professional corporate narrative layout.
+4. **Team Page**: Implement the team roster. Ensure consistent profile image sizing and responsive grid alignment.
+5. **Knowledge Bank - Acts**: Implement lists of acts. Emphasize readability, easy navigation, and clear structure for legal documents.
+6. **Responsive Testing**: Thoroughly test your pages across all 5 breakpoints.
+7. **Accessibility & Performance**: Ensure team images have alt text and content is readable.
+8. **Final Review**: Compare against `adsnco.in` to guarantee 100% structural accuracy.
+
+---
+
+## 3. UI Design System (Global Standards)
+All developers must use these CSS Variables (`:root`) globally. Do not invent new colors or spacing.
+
+### Color Palette
+* **Primary**: `--color-primary: #0056b3;`
+* **Secondary**: `--color-secondary: #f8f9fa;`
+* **Accent**: `--color-accent: #ff9800;`
+* **Backgrounds**: `--bg-main: #ffffff;` | `--bg-alt: #f4f7f6;`
+* **Text**: `--text-primary: #333333;` | `--text-secondary: #666666;` | `--text-light: #ffffff;`
+* **Border**: `--color-border: #e0e0e0;`
+
+### Shadows & Borders
+* **Shadows**: `--shadow-sm: 0 2px 4px rgba(0,0,0,0.05);` | `--shadow-md: 0 4px 8px rgba(0,0,0,0.1);` | `--shadow-lg: 0 8px 16px rgba(0,0,0,0.15);`
+* **Border Radius**: `--radius-sm: 4px;` | `--radius-md: 8px;` | `--radius-lg: 12px;`
+
+### Typography & Spacing
+* **Typography Scale** (Font: 'Inter'): `--text-xs: 0.75rem;` to `--text-3xl: 2rem;`
+* **Spacing Scale**: `--space-1: 0.25rem;` up to `--space-16: 4rem;`
+
+---
+
+## 4. Responsive Breakpoints (Global Standards)
+* **Desktop (xl)**: `>= 1200px`
+* **Laptop (lg)**: `>= 992px` and `< 1200px`
+* **Tablet (md)**: `>= 768px` and `< 992px`
+* **Mobile (sm)**: `>= 480px` and `< 768px`
+* **Small Mobile (xs)**: `< 480px`
+
+---
+
+## 5. Folder Architecture (Global Standards)
+Place your files in the appropriate directories.
+```text
+src/
+├── assets/ (images, icons, fonts)
+├── components/
+│   ├── common/ (Buttons, Cards, Inputs)
+│   ├── layout/ (Navbar, Footer)
+│   └── specific/
+├── pages/
+│   ├── about/        # <-- Your workspace
+│   ├── team/         # <-- Your workspace
+│   └── knowledge-bank/
+│       ├── acts/        # <-- Your workspace
+├── styles/
+└── utils/
+```
+
+---
+
+## 6. Reusable Component List
+Do not build custom UI elements if these exist in `src/components/common/`:
+* `Button`, `Card`, `Input`, `Modal`, `Table`, `Accordion`, `Breadcrumb`, `PageBanner`
+
+---
+
+## 7. Naming Convention
+* **Folders / Images**: `kebab-case` (e.g., `knowledge-bank`, `team-member-1.jpg`)
+* **Components**: `PascalCase.jsx` (e.g., `TeamMemberCard.jsx`)
+* **Variables / Functions**: `camelCase` (e.g., `fetchTeamMembers`)
+* **CSS Classes**: `kebab-case` or BEM (e.g., `.team-card`)
+
+---
+
+## 8. Git Collaboration Strategy
+* **Branching**: Branch off `develop`. Name branches: `feature/sonam2/<feature-name>`.
+* **Commits**: Use Conventional Commits (e.g., `feat: add about us timeline`).
+* **Merging**: Create a Pull Request (PR) to `develop`. Do not modify other developers' folders.

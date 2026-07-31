@@ -1,0 +1,126 @@
+# Implementation Plan: Developer 1 (Sonam1)
+
+This document contains the specific implementation plan for **Developer 1 (Sonam1)**, alongside the universal project standards that all developers must follow to ensure consistency upon merging.
+
+## 1. Your Responsibilities
+You are responsible for developing the following pages and all their child pages:
+* **Home Page**
+* **Career Page**
+* **Knowledge Bank**:
+  * Calculators (15 modules)
+  * Bulletins (20 modules)
+  * Links (4 modules)
+
+---
+
+## 2. Deep Component Analysis & Feature Insights
+
+Based on a thorough analysis of the reference links, here are the specific component behaviors, required features, and API integrations you must implement:
+
+### A. Home & Career Pages
+* **Home Page**:
+  * **Features**: Dynamic hero carousel, marquee/ticker for latest updates, grid-based service highlights, and a global footer.
+  * **Components**: `<HeroCarousel />`, `<NewsTicker />`, `<ServiceHighlightCard />`.
+  * **API**: Requires integration with `http://newsdata.io/` API to fetch real-time data for the news ticker.
+* **Career Page**:
+  * **Features**: Current job openings list, and an application form with file upload (resume).
+  * **Components**: `<JobListingAccordion />`, `<ApplicationForm />`, `<FileUploadInput />`.
+  * **API**: `POST` endpoint to submit applicant data and `multipart/form-data` for resume uploads.
+
+### B. Knowledge Bank - Calculators (15 Modules)
+These are highly interactive client-side mathematical tools.
+* **Included Calculators**: GST MRP, GST Rate, Tax, TDS, Net Profit, Net Worth, Effective Capital, HRA, NSC, EMI, Auto Loan, Home Loan, Installment Calculator, RERA Developer, RERA Home Buyer.
+* **Features**: 
+  * Real-time input validation (restricting non-numeric inputs).
+  * Client-side state management (React `useState`/`useReducer`) to instantly calculate results without page reloads.
+  * Tabular or Card-based output summaries (e.g., showing Principal vs. Interest in Loan calculators).
+* **Components**: `<CalculatorWrapper />`, `<NumericInput />`, `<ResultSummaryCard />`, `<AmortizationTable />` (for EMI/Loans).
+* **API Keys**: No third-party API keys are required (math is formula-based). However, tax brackets and RERA interest rates should be fetched from a configuration file or internal API so they can be updated yearly without code changes.
+
+### C. Knowledge Bank - Bulletins (20 Modules)
+These function as categorized document repositories.
+* **Included Categories**: RBI/SEBI, Income Tax, Service Tax, Central Sales Tax, Excise, Customs, Corporate, Labour Laws, FEMA, LLP, INDAS, GST, IGST, UTGST, Compensation Cess, IBC, and VAT (Delhi, Mumbai, Gujarat, Telangana, Tamil Nadu).
+* **Features**:
+  * Advanced search and filtering (by date, keyword, or sub-category).
+  * Paginated data tables.
+  * Links to view or download PDF documents.
+* **Components**: `<BulletinDataTable />`, `<AdvancedSearchFilter />`, `<PDFDownloadButton />`, `<Pagination />`.
+* **API & Storage**: Requires an internal REST API (e.g., `GET /api/bulletins?category=RBISEBI&page=1`) to fetch document metadata. The backend must be configured to use a **MySQL** database for storing the PDF documents.
+
+### D. Knowledge Bank - Links (4 Modules)
+* **Included Categories**: Quick Links, Important Links, VAT Links, Ease Of Doing Business.
+* **Features**: Grouped external hyperlinks with descriptive icons. Opens in a new tab (`target="_blank"`).
+* **Components**: `<ExternalLinkCard />`, `<LinkGrid />`.
+
+---
+
+## 3. Estimated Development Order
+1. **Shared Layout Setup**: Implement the general layout structure (`Navbar`, `Footer`).
+2. **Shared Components Utilization**: Verify design system tokens on `CalculatorCard`, `ArticleCard`, and `BulletinDataTable`.
+3. **Home Page & Career Page**: Develop the landing and application interfaces.
+4. **Calculators (Phase 1)**: Build standard calculators (GST, EMI, Loans).
+5. **Calculators (Phase 2)**: Build complex calculators (Tax, RERA, TDS).
+6. **Bulletins**: Implement the `BulletinDataTable` and map it to all 20 categories.
+7. **Links**: Implement the 4 link modules.
+8. **Responsive Testing**: Thoroughly test pages across all 5 breakpoints.
+9. **Accessibility & Performance**: Ensure interactive elements have ARIA labels.
+10. **Final Review**: Compare against `adsnco.in` to guarantee 100% structural accuracy.
+
+---
+
+## 4. UI Design System (Global Standards)
+All developers must use these CSS Variables (`:root`) globally. Do not invent new colors or spacing.
+
+### Color Palette
+* **Primary**: `--color-primary: #0056b3;`
+* **Secondary**: `--color-secondary: #f8f9fa;`
+* **Accent**: `--color-accent: #ff9800;`
+* **Backgrounds**: `--bg-main: #ffffff;` | `--bg-alt: #f4f7f6;`
+* **Text**: `--text-primary: #333333;` | `--text-secondary: #666666;` | `--text-light: #ffffff;`
+* **Border**: `--color-border: #e0e0e0;`
+
+### Shadows & Borders
+* **Shadows**: `--shadow-sm: 0 2px 4px rgba(0,0,0,0.05);` | `--shadow-md: 0 4px 8px rgba(0,0,0,0.1);` | `--shadow-lg: 0 8px 16px rgba(0,0,0,0.15);`
+* **Border Radius**: `--radius-sm: 4px;` | `--radius-md: 8px;` | `--radius-lg: 12px;`
+
+### Typography & Spacing
+* **Typography Scale** (Font: 'Inter'): `--text-xs: 0.75rem;` to `--text-3xl: 2rem;`
+* **Spacing Scale**: `--space-1: 0.25rem;` up to `--space-16: 4rem;`
+
+---
+
+## 5. Responsive Breakpoints (Global Standards)
+* **Desktop (xl)**: `>= 1200px`
+* **Laptop (lg)**: `>= 992px` and `< 1200px`
+* **Tablet (md)**: `>= 768px` and `< 992px`
+* **Mobile (sm)**: `>= 480px` and `< 768px`
+* **Small Mobile (xs)**: `< 480px`
+
+---
+
+## 6. Folder Architecture (Global Standards)
+Place your files in the appropriate directories.
+```text
+src/
+├── assets/ (images, icons, fonts)
+├── components/
+│   ├── common/ (Buttons, Cards, Inputs)
+│   ├── layout/ (Navbar, Footer)
+│   └── specific/
+├── pages/
+│   ├── home/         # <-- Your workspace
+│   ├── career/       # <-- Your workspace
+│   └── knowledge-bank/
+│       ├── calculators/ # <-- Your workspace
+│       ├── bulletins/   # <-- Your workspace
+│       ├── links/       # <-- Your workspace
+├── styles/
+└── utils/
+```
+
+---
+
+## 7. Git Collaboration Strategy
+* **Branching**: Branch off `develop`. Name branches: `feature/sonam1/<feature-name>`.
+* **Commits**: Use Conventional Commits (e.g., `feat: add gst rate calculator logic`).
+* **Merging**: Create a Pull Request (PR) to `develop`. Do not modify other developers' folders.
